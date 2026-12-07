@@ -1,0 +1,106 @@
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@1,100;1,200;1,400&display=swap");
+
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "./effects.css" layer(components);
+@import "tailwindcss/utilities.css" layer(utilities) source("..");
+
+@theme static {
+  --color-ink: #1b242f;
+  --color-panel: #252934;
+  --color-deep: #141418;
+  --color-copy: #cfcece;
+  --color-accent: #ff4c7a;
+  --color-accent-active: #922e47;
+  --color-nav: #23232e;
+  --color-contact: #002660;
+  --font-body: "Montserrat", sans-serif;
+  --font-display: "Anton", sans-serif;
+
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 689px;
+  --breakpoint-desktop: 993px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;
+    background-color: var(--color-ink);
+  }
+
+  html {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    flex-basis: 100%;
+  }
+
+  h1,
+  h2,
+  h3,
+  ul,
+  li,
+  p,
+  a {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--color-copy);
+    text-decoration: none;
+  }
+
+  #projects,
+  #contact {
+    scroll-margin-top: 150px;
+  }
+
+  #about {
+    scroll-margin-top: 50px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 1vw;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--color-ink);
+    border-radius: 100vw;
+    margin-block: 1vh;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-accent);
+    border: 0.15vw solid var(--color-ink);
+    border-radius: 100vw;
+  }
+
+  @variant max-desktop {
+    ::-webkit-scrollbar {
+      width: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
