@@ -4,6 +4,8 @@ import "../styles/globals.css";
 
 export const metadata: Metadata = {
   title: "Anderson | Developer",
+  description:
+    "Anderson Cardoso is a frontend engineer in Austin, TX. Explore his projects built with React, Next.js, and Three.js.",
   icons: "/header-icon.svg",
 };
 
